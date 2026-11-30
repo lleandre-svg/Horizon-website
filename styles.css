@@ -1,0 +1,39 @@
+body {
+    background-color: #f0f0f0;
+    --text-black: #333; 
+    color: #333;
+    font-family: Arial, sans-serif;
+}
+
+h1, h2, h3 {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+nav ul {
+    display: flex;
+    list-style-type: none;
+    gap: 2em;
+    flex-direction: row;
+}
+
+section {
+    clear: both;
+}
+
+what is {
+    background-color: gray;
+}
+
+@media screen and (min-width: 600px) {
+    nav ul {
+        flex-direction: column;
+        gap: 1em;
+    }
+}
+
+section img {
+    float: left;
+    max-width: 25vw;
+    margin-right: 1em;
+}
+    
+    
