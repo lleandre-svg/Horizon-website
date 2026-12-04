@@ -22,6 +22,14 @@ section {
 what is {
     background-color: gray;
 }
+table {
+    width: 100%;
+
+}
+th, td {
+    border: 2px solid var(--text-black);
+    padding: 0.30em;
+}
 
 @media screen and (min-width: 600px) {
     nav ul {
@@ -34,6 +42,9 @@ section img {
     float: left;
     max-width: 25vw;
     margin-right: 1em;
+}
+table {
+    width: fit-content;
 }
     
     
