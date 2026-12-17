@@ -1,8 +1,12 @@
 body {
-    background-color: #f0f0f0;
+   --big-white: #eeeeee;
     --text-black: #333; 
-    color: #333;
-    font-family: Arial, sans-serif;
+    --text-blue: #1a73e8;
+    --text-red: #d93025;
+    background-color: var(--big-white);
+    color: var(--text-black);
+    font-family: Arial Arial, Helvetica, sans-serif;
+    margin: 1em;
 }
 
 h1, h2, h3 {
@@ -12,29 +16,71 @@ nav ul {
     display: flex;
     list-style-type: none;
     gap: 2em;
-    flex-direction: row;
+    flex-direction: column;
+    align-items: center;
+}
+nav ul li {
+    background-color: #ffffff;
+    padding: 0.25em;
+}
+:a link, a visited {
+    color: var(--text-blue);
+    
+}
+.wordmark {
+    color: var(--text-red);
 }
 
-section {
-    clear: both;
-}
 
-what is {
+what-is {
     background-color: gray;
+
+}
+
+.figure-image-container img {
+    max-width: 100%;
+}
+
+
+what-we-offer {
+    background-color: lightgray;
 }
 table {
     width: 100%;
+    border-collapse: collapse;
 
 }
 th, td {
     border: 2px solid var(--text-black);
     padding: 0.30em;
 }
+.gallery {
+    display: grid;
+    grid-template-columns: auto;
+    width: 100%;  
+    gap: 1em;
+}
+.gallery-image-container {
+    width: 50vw;   
+}
 
+#randomImageContainer img {
+    max-width: 50%;
+}
+
+#randomImageContainer img {
+    max-width: 100%;
+
+}
+@media screen and (min-width: 600px) {
+    .gallery {
+        grid-template-columns: auto auto;
+    }
+}
 @media screen and (min-width: 600px) {
     nav ul {
-        flex-direction: column;
-        gap: 1em;
+        flex-direction: row;
+        justify-content: space-evenly
     }
 }
 
@@ -45,6 +91,21 @@ section img {
 }
 table {
     width: fit-content;
+}
+.figure-image-container {
+    float: left;
+    margin-right: 0.5em;
+    margin-bottom: 0.5em;
+    max-width: 25%;
+}
+.figure-section {
+    clear: both;
+}
+.figure-section, footer {
+    clear: both;
+}
+.gallery {
+    grid-template-columns: auto auto auto;
 }
     
     
