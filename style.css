@@ -71,6 +71,10 @@ th, td {
 #randomImageContainer img {
     max-width: 100%;
 
+#forecast {
+    color:#d93025
+}
+
 }
 @media screen and (min-width: 600px) {
     .gallery {

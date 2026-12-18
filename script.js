@@ -7,6 +7,7 @@ window.addEventListener('DOMContentLoaded', domloaded);
     currentPagelink.innerHTML += ' (YOU ARE HERE)';
 
      // for figure section resize
+     resizefigureSections();
     window.addEventListener( "resize", resizefigureSections);
 
     // for random image
