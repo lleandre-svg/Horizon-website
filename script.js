@@ -1,44 +1,75 @@
-window.addEventListener('DOMContentLoaded', domloaded);
-    function domloaded() {
+// Wait until the webpage has completely loaded
+document.addEventListener("DOMContentLoaded", function () {
 
-    letcurrentPageLi = document.querySelector('nav li[aria-current="page"]');
-    letcurrentPagelink = currentPageLi.firstElementChild;
-    currentPageLink.style.color = '#808090';
-    currentPagelink.innerHTML += ' (YOU ARE HERE)';
+    // 1. Welcome message in the browser console
+    console.log("Welcome to Horizon-website!");
 
-     // for figure section resize
-     resizefigureSections();
-    window.addEventListener( "resize", resizefigureSections);
+    // 2. Random image selection
+    const images = [
+        "horizon1.png",
+        "horizon2.png"
+    ];
 
-    // for random image
-    let randomizeImageButton = document.querySelector('#randomizeImage');
-    if (randomizeImageButton)
-        randomizeImage();
-    randomizeImageButton.addEventListener("click", randomizeImage);
-}
+    const randomImage = document.querySelectorAll(".figure-image");
 
-function resizefigureSections() {
-    figureSections = document.querySelectorAll(',figureSection');
-    figureSections.forEach(figureSection =>{
-      figureSection.style.height = 'initial';
-      let  figureImg = figureSection.querySelector('.figure-image');
-      let minHeigt = Math.max(figureImg.offsetlleHeight, figureSection.image);
-      figureSection.style.height = '$(minheight)px';
-        
+    // Select a random image
+    function changeRandomImage() {
+
+        const randomIndex = Math.floor(Math.random() * images.length);
+
+        const selectedImage = images[randomIndex];
+
+        // Find the first image on the page
+        if (randomImage.length > 0) {
+
+            randomImage[0].src = selectedImage;
+
+            randomImage[0].alt = "Random Horizon website landscape image";
+
+            // Display image information
+            const imageSrc = document.getElementById("randomImageSrc");
+            const imageWidth = document.getElementById("randomImageWidth");
+
+            if (imageSrc) {
+                imageSrc.textContent = selectedImage;
+            }
+
+            if (imageWidth) {
+                imageWidth.textContent = randomImage[0].clientWidth + " pixels";
+            }
+        }
+    }
+
+    // 3. Update image information when the window changes size
+    function updateImageInformation() {
+
+        if (randomImage.length > 0) {
+
+            const imageWidth = document.getElementById("randomImageWidth");
+
+            if (imageWidth) {
+                imageWidth.textContent = randomImage[0].clientWidth + " pixels";
+            }
+        }
+    }
+
+    // 4. Run the random image function when the page loads
+    changeRandomImage();
+
+    // 5. Update the image dimensions when the browser is resized
+    window.addEventListener("resize", updateImageInformation);
+
+    // 6. Display a message when the user clicks a navigation link
+    const navigationLinks = document.querySelectorAll("nav a");
+
+    navigationLinks.forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            console.log("You selected: " + link.textContent);
+
+        });
+
+    });
+
 });
-}
-
-function randomizeImage() {
-    let randomImage = document.querySelector('randomizeImage');
-    const imageSet = ['horizon1.png', 'horizon2.png'];
-    randomImage.src = imageSet[Math.floor(Math.random() * imageSet.length)];
-    // randomize width between 25vw and 75vw
-    let randomImageContainer = document.querySelector('#randomImageContainer');
-    randomImageContainer.style.width = `${Math.floor(Math.random() * 50 + 25)}%`;
-    // update image on page
-    let randomImagesrc = document.querySelector('#randomImageInfo');
-    randomImagesrc.innerHTML = String(randomImage.src).split('/').at(-1);
-    let randomImageWidth = document.querySelector('#randomImageWidth');
-    randomImageWidth.innerHTML = String(randomImageContainer.style.width);
-
-}

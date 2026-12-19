@@ -1,22 +1,61 @@
-window.addEventListener('DOMContentLoaded', function() {
-  document.getElementById(submitweather).addEventListener("click", function() {
-    let zip = document.getElementById("zip").value;
-    let xhr = new   XMLHttpRequest();
-    xhr.responseType = "json";
-    xhr.addEventListener("load", function() { 
-    let html = "";
-    if (this.status === 200) {
-        if (this.response.success) {
-            html = this.response.forecast[e].desc;
-        } else {
-            html = "forecast could not found for that zip code"
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cityInput = document.getElementById("cityInput");
+    const searchButton = document.getElementById("searchWeather");
+    const weatherResults = document.getElementById("weatherResults");
+    const forecastList = document.getElementById("forecastList");
+    const weatherMessage = document.getElementById("weatherMessage");
+
+   
+       function getWeatherDescription(code) {
+        "Partialy-clear";
+        "Forgy";
+        "Rainy";
+        "Snow";
+        "Thunderstormes";
+
+       }
+
+    // Search for a city and retrieve its coordinates
+     function getWeather() {
+
+        const city = cityInput.value.trim();
+
+        if (city === "") {
+            weatherMessage.textContent = "Please enter a city name.";
+            return;
         }
-        } else {
-     html = "Error loadind forecast";
-    }
-    document.getElementById("forecast").innerHTML = html;
+
+
+                forecastDay.textContent =
+                    date + " - " +
+                    getWeatherDescription(daily.weather_code[i]) +
+                    " | High: " +
+                    Math.round(daily.temperature_2m_max[i]) + "°F" +
+                    " | Low: " +
+                    Math.round(daily.temperature_2m_min[i]) + "°F" +
+                    " | Rain chance: " +
+                    (daily.precipitation_probability_max[i] ?? "N/A") + "%";
+
+                forecastList.appendChild(forecastDay);
+            }
+
+            weatherResults.hidden = false;
+            weatherMessage.textContent =
+                "Weather forecast successfully loaded.";
+
+
+    // Search when the button is clicked
+    searchButton.addEventListener("click", getWeather);
+
+    // Also allow the user to press Enter
+    cityInput.addEventListener("keydown", function (event) {
+
+        if (event.key === "Enter") {
+            getWeather();
+        }
+
     });
-    xhr.open(GET, 'https://en.wikipedia.org › wiki › Weather(zip)');
- });
+
 });
 

@@ -16,9 +16,9 @@
             <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="images.html">Images</a></li>
-            <li><a href="places.html">Places</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><aria-current="page"><a href="places.html">Places</a></li>
+            <li><a href="contact.html">Places</a></li>
+            <li><a href="detail.html">About</a></li>
+            <li aria-current="page"><a href="places.html">Places</a></li>
         </ul>
     </nav>
     <main>
@@ -55,14 +55,25 @@
                     </tr>
             </table>
         </section>
-        <section>
-                <label for="zipe">zipe code</label>
-                <input type="text" name="zipe" id="zip" maxlengt"5">
-                <input type="submit" id="submitweather" value="get weather Tomorrow"?>
-                <p id="forecast"></p>
+        <section class="figure-section" id="weather-forecast">
+    <h2>Weather Forecast</h2>
+    <p>
+        Check the current weather and five-day forecast
+        for your favorite city.
+    </p>
+
+    <label for="cityInput">Enter City Name:</label>
+
+    <input
+        type="text"
+        id="cityInput"
+        placeholder="Example: San Francisco">
+    <button type="button" id="searchWeather">
+        Get Weather Forecast
+    </button>
         </section>
     </main>
     <footer
-        <p>&copy; 2026 Horizon-website</p>
+        <p>&copy; 2026 Horizon-website.</p>
 </footer>
 
